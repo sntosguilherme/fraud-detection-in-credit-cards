@@ -33,7 +33,14 @@ A regressão logística encontrou mais fraudes, mas gerou mais falsos alarmes. O
 
 O Random Forest foi ajustado com `GridSearchCV` e um `Pipeline` que padroniza os dados dentro de cada divisão de validação. A busca usou recall e o limiar padrão de 0,5; a melhor configuração teve 50 árvores e profundidade máxima de 12, com recall médio de validação de 0,805.
 
-Para explorar o compromisso entre fraudes encontradas e falsos alarmes, aplicamos o limiar de 0,3 ao modelo ajustado. No teste, ele obteve precisão de 0,497, recall de 0,888 e F1 de 0,637. A comparação entre 0,3 e 0,5 no modelo ajustado ainda precisa ser feita.
+Para explorar o compromisso entre fraudes encontradas e falsos alarmes, comparamos os dois limiares no modelo ajustado:
+
+| Limiar | Precisão | Recall | F1 | Fraudes encontradas | Fraudes não detectadas | Falsos alarmes |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0,5 | 0,698 | 0,827 | 0,757 | 81 | 17 | 35 |
+| 0,3 | 0,497 | 0,888 | 0,637 | 87 | 11 | 88 |
+
+O limiar de 0,3 encontra mais seis fraudes, mas gera mais 53 falsos alarmes. O limiar de 0,5 tem maior F1; a escolha depende do custo de cada erro. O notebook mantém 0,3 como limiar exploratório.
 
 **Limitação:** o conjunto de teste foi consultado durante a escolha do modelo e do limiar. Assim, os resultados apresentados são exploratórios; uma avaliação final independente exige um conjunto ainda não usado nessas escolhas.
 
