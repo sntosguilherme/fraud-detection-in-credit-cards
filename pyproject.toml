@@ -1,0 +1,17 @@
+[project]
+name = "fraud-detection-in-credit-cards"
+version = "0.1.0"
+description = "Exploração e preparação de dados para detecção de fraude em cartões de crédito"
+requires-python = ">=3.11"
+dependencies = [
+    "imbalanced-learn>=0.14.2",
+    "ipykernel>=6.29",
+    "jupyterlab>=4.2",
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "seaborn>=0.13",
+    "shap>=0.51.0",
+    "xgboost>=3.2.0",
+]
